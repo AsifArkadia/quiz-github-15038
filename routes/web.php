@@ -1,13 +1,13 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\PoliController;
+use App\Http\Controllers\Pasien\PoliController;
 use App\Http\Controllers\Admin\DokterController;
 use App\Http\Controllers\Admin\PasienController;
 use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
-use App\Http\Controllers\PeriksaPasienController;
-use App\Http\Controllers\RiwayatPasienController;
+use App\Http\Controllers\Dokter\PeriksaPasienController;
+use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Admin\AdminPoliController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,41 +55,23 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
 
     Route::resource('jadwal-periksa', JadwalPeriksaController::class);
 
+    Route::get('/periksa-pasien', [PeriksaPasienController::class, 'index'])->name('periksa-pasien.index');
+    Route::post('/periksa-pasien', [PeriksaPasienController::class, 'store'])->name('periksa-pasien.store');
+    Route::get('/periksa-pasien/{id}', [PeriksaPasienController::class, 'create'])->name('periksa-pasien.create');
 
-
-        // Periksa Pasien
-        Route::get(
-            '/periksa-pasien',
-            [PeriksaPasienController::class, 'index']
-        )->name('periksa-pasien.index');
-
-        Route::get(
-            '/periksa-pasien/create',
-            [PeriksaPasienController::class, 'create']
-        )->name('periksa-pasien.create');
-
-        Route::post(
-            '/periksa-pasien',
-            [PeriksaPasienController::class, 'store']
-        )->name('periksa-pasien.store');
-
-
-        // Riwayat Pasien
-        Route::get(
-            '/riwayat-pasien',
-            [RiwayatPasienController::class, 'index']
-        )->name('riwayat-pasien.index');
-
-    });
+    Route::get('/riwayat-pasien', [RiwayatPasienController::class, 'index'])->name('riwayat-pasien.index');
+    Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])->name('riwayat-pasien.show');
+});
 
 // PASIEN
 
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
-
     Route::get('/dashboard', function () {
         return view('pasien.dashboard');
     })->name('pasien.dashboard');
 
-    Route::get('/daftar', [PasienController::class, 'daftar'])
-        ->name('pasien.daftar');
+    Route::get('/daftar', [PoliController::class, 'get'])->name('pasien.daftar');
+
+    Route::post('/daftar', [PoliController::class, 'submit'])
+        ->name('pasien.daftar.submit');
 });
