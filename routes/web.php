@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Pasien\PoliController;
+use App\Http\Controllers\Pasien\RiwayatPendaftaranController;
 use App\Http\Controllers\Admin\DokterController;
 use App\Http\Controllers\Admin\PasienController;
 use App\Http\Controllers\Admin\ObatController;
+use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
@@ -31,6 +34,15 @@ Route::post('/register', [AuthController::class, 'register'])
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
+// PROFILE - SEMUA ROLE
+Route::middleware(['auth'])->group(function () {
+
+    Route::get('/profile', [ProfileController::class, 'index'])
+        ->name('profile.index');
+
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])
+        ->name('profile.password.update');
+});
 
 // ADMIN
 
@@ -43,9 +55,27 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('dokter', DokterController::class);
     Route::resource('pasien', PasienController::class);
     Route::resource('obat', ObatController::class);
-});
+    // EXPORT DATA DOKTER
+    Route::get('/export/dokter/excel', [ExportController::class, 'dokterExcel'])
+        ->name('admin.export.dokter.excel');
 
+    Route::get('/export/dokter/pdf', [ExportController::class, 'dokterPdf'])
+        ->name('admin.export.dokter.pdf');
 
+    // EXPORT DATA PASIEN
+    Route::get('/export/pasien/excel', [ExportController::class, 'pasienExcel'])
+        ->name('admin.export.pasien.excel');
+
+    Route::get('/export/pasien/pdf', [ExportController::class, 'pasienPdf'])
+        ->name('admin.export.pasien.pdf');
+
+    // EXPORT DATA OBAT
+    Route::get('/export/obat/excel', [ExportController::class, 'obatExcel'])
+        ->name('admin.export.obat.excel');
+
+    Route::get('/export/obat/pdf', [ExportController::class, 'obatPdf'])
+        ->name('admin.export.obat.pdf');
+    });
 // DOKTER
 
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () {
@@ -65,13 +95,25 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
 
 // PASIEN
 
-Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('pasien.dashboard');
-    })->name('pasien.dashboard');
+Route::middleware(['auth', 'role:pasien'])
+    ->prefix('pasien')
+    ->group(function () {
 
-    Route::get('/daftar', [PoliController::class, 'get'])->name('pasien.daftar');
+        Route::get('/dashboard', function () {
+            return view('pasien.dashboard');
+        })->name('pasien.dashboard');
 
-    Route::post('/daftar', [PoliController::class, 'submit'])
-        ->name('pasien.daftar.submit');
-});
+        Route::get('/daftar', [PoliController::class, 'get'])
+            ->name('pasien.daftar');
+
+        Route::post('/daftar', [PoliController::class, 'submit'])
+            ->name('pasien.daftar.submit');
+
+        // Riwayat Pendaftaran Poli
+        Route::get('/riwayat', [RiwayatPendaftaranController::class, 'index'])
+            ->name('pasien.riwayat.index');
+
+        // Detail Pemeriksaan
+        Route::get('/riwayat/{id}', [RiwayatPendaftaranController::class, 'show'])
+            ->name('pasien.riwayat.show');
+    });

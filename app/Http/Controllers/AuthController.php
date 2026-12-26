@@ -13,23 +13,28 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
-
+    
     public function login(Request $request)
     {
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
+
             if ($user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
-            } else if ($user->role === 'dokter') {
+            } elseif ($user->role === 'dokter') {
                 return redirect()->route('dokter.dashboard');
             } else {
                 return redirect()->route('pasien.dashboard');
             }
         }
 
-        return back()->withErrors(['email', 'Email atau password salah']);
+        return back()
+            ->withErrors([
+                'email' => 'Email atau password yang Anda masukkan tidak sesuai.'
+            ])
+            ->onlyInput('email');
     }
 
     public function showRegister()

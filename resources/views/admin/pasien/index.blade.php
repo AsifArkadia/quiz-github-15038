@@ -1,19 +1,30 @@
 <x-layouts.app title="Data Pasien">
 
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold text-slate-800">
-            Data Pasien
-        </h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <h2 class="text-2xl font-bold text-slate-800">
+        Data Pasien
+    </h2>
+    <div class="flex flex-wrap gap-2">
+        <a href="{{ route('admin.export.pasien.excel') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-xl transition">
+            <i class="fas fa-file-excel"></i>
+            Export Excel
+        </a>
 
-        <a href="{{ route('pasien.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5
-                  bg-primary hover:bg-primary/90
-                  text-white text-sm font-semibold
-                  rounded-xl transition">
+        <a href="{{ route('admin.export.pasien.pdf') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl transition">
+            <i class="fas fa-file-pdf"></i>
+            Export PDF
+        </a>
+
+        <a href="{{ route('pasien.create') }}"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition">
             <i class="fas fa-plus text-xs"></i>
             Tambah Pasien
         </a>
     </div>
+</div>
 
     {{-- Card --}}
     <div class="card bg-base-100 shadow-md rounded-2 border">

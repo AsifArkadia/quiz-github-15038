@@ -73,7 +73,29 @@
                     <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
+                
+                {{-- Tambah Edit Obat --}}
+                <div class="form-control w-full">
+                    <label class="label">
+                        <span class="label-text font-semibold">Stok Obat</span>
+                    </label>
 
+                    <input
+                        type="number"
+                        name="stok"
+                        min="0"
+                        value="{{ old('stok', $obat->stok ?? 0) }}"
+                        class="input input-bordered w-full"
+                        required
+                    >
+
+                    @error('stok')
+                        <span class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </span>
+                    @enderror
+                </div>
+                
                 {{-- Buttons --}}
                 <div class="flex gap-3">
                     <button type="submit" class="px-6 py-2.5 rounded-xl bg-primary 

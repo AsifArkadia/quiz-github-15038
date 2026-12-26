@@ -24,13 +24,15 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
-            'harga' => 'required|numeric',
+            'stok' => 'required|integer|min:0',
+            'harga' => 'required|numeric|min:0',
         ]);
 
         Obat::create([
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
-            'harga' => $request->harga
+            'stok' => $request->stok,
+            'harga' => $request->harga,
         ]);
 
         return redirect()
@@ -46,24 +48,28 @@ class ObatController extends Controller
             'obat' => $obat
         ]);
     }
-public function update(Request $request, string $id)
+    
+    public function update(Request $request, string $id)
     {
         $request->validate([
-            'nama_obat' => 'required|string',
+            'nama_obat' => 'required|string|max:255',
             'kemasan' => 'nullable|string',
-            'harga' => 'required|integer',
+            'stok' => 'required|integer|min:0',
+            'harga' => 'required|numeric|min:0',
         ]);
 
         $obat = Obat::findOrFail($id);
+
         $obat->update([
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
-            'harga' => $request->harga
+            'stok' => $request->stok,
+            'harga' => $request->harga,
         ]);
 
         return redirect()
             ->route('obat.index')
-            ->with('message', 'Data Obat berhasil di edit')
+            ->with('message', 'Data Obat berhasil diubah')
             ->with('type', 'success');
     }
 
